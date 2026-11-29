@@ -5,12 +5,12 @@ dynamodb = conectarseDynamoDBCliente()
 
 consulta = """
 SELECT *
-FROM "ejemplo_tabla_libros"
-WHERE genero = 'Policíaca' AND precio > 15
+FROM "Usuario"
+WHERE nombre = 'Carlos Gómez'
 """
 
 respuesta = dynamodb.execute_statement(Statement=consulta)
 
-libros = respuesta['Items']
-for libro in libros:
-    print(libros)
+usuario = respuesta['Items']
+for user in usuario:
+    print(user)

@@ -1,25 +1,26 @@
-from conectarse import conectarseDynamoDBCliente
+from conectarse import conectarseDynamoDBResource
 import os 
 from boto3.dynamodb.conditions import Key
 
-dynamodb = conectarseDynamoDBCliente()
+dynamodb = conectarseDynamoDBResource()
 
-tabla = dynamodb.Table(os.getenv("TABLA"))
+tabla = dynamodb.Table(os.getenv("TABLA_PERFIL"))
 respuesta = tabla.query(
-    KeyConditionExpression=Key('autor').eq('Agatha Christie'),
-    IndexName='PrecioIndex',              # Nombre del LSI
+    KeyConditionExpression=Key('id_perfil').eq('P001'),
+    IndexName='CaloriasDiariasIndex',              # Nombre del LSI
     ScanIndexForward=True                 # True = ascendente, False = descendente
 )
 
-libros = respuesta['Items']
-for libro in libros:
-    print(libros)
-    
-respuesta = tabla.query(
-    IndexName='GeneroTituloIndex',        # Nombre del GSI
-    KeyConditionExpression=Key('genero').eq("Policíaca")
+perfiles = respuesta['Items']
+for perfil in perfiles:
+    print(perfil)
+
+tabla_alimento = dynamodb.Table(os.getenv("TABLA_ALIMENTO"))    
+respuesta = tabla_alimento.query(
+    IndexName='NombreAlimentoIndex',        # Nombre del GSI
+    KeyConditionExpression=Key('nombre_alimento').eq('Avena')
 )
 
-libros = respuesta['Items']
-for libro in libros:
-    print(libros)
+alimentos = respuesta['Items']
+for alimento in alimentos:
+    print(alimento)

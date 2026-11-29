@@ -1,24 +1,23 @@
-from conectarse import conectarseDynamoDBResource 
+from conectarse import conectarseDynamoDBCliente
 
-dynamodb = conectarseDynamoDBResource()
+dynamodb = conectarseDynamoDBCliente()
 
 tabla = dynamodb.create_table(
-    TableName='ejemplo_tabla_libros',
+    TableName='perfil_nutricional',
     AttributeDefinitions=[
-        {'AttributeName': 'autor', 'AttributeType': 'S'},   # Partition Key
-        {'AttributeName': 'anyo_publicacion', 'AttributeType': 'S'}, # Sort Key tabla principal
-        {'AttributeName': 'precio', 'AttributeType': 'N'}  # Sort Key LSI
+        {'AttributeName': 'id_perfil', 'AttributeType': 'S'},   # Partition Key
+        {'AttributeName': 'calorias_diarias', 'AttributeType': 'N'}, # Sort Key tabla principal
     ],
     KeySchema=[
-        {'AttributeName': 'autor', 'KeyType': 'HASH'}, # Partition Key
-        {'AttributeName': 'anyo_publicacion', 'KeyType': 'RANGE'} # Sort Key tabla principal
+        {'AttributeName': 'id_perfil', 'KeyType': 'HASH'}, # Partition Key
+        {'AttributeName': 'calorias_diarias', 'KeyType': 'RANGE'} # Sort Key tabla principal
     ],
     LocalSecondaryIndexes=[
         {
-            'IndexName': 'PrecioIndex', # Sort Key LSI
+            'IndexName': 'CaloriasDiariasIndex', # Sort Key LSI
             'KeySchema': [
-                {'AttributeName': 'autor', 'KeyType': 'HASH'},
-                {'AttributeName': 'precio', 'KeyType': 'RANGE'}
+                {'AttributeName': 'id_perfil', 'KeyType': 'HASH'},
+                {'AttributeName': 'calorias_diarias', 'KeyType': 'RANGE'}
             ],
             'Projection': {
                 'ProjectionType': 'ALL' # Puede ser ALL, KEYS_ONLY o INCLUDE

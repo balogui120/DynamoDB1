@@ -4,7 +4,7 @@ import os
 
 dynamodb = conectarseDynamoDBResource()
 
-tabla = dynamodb.Table(os.getenv("TABLA"))
+tabla = dynamodb.Table(os.getenv("TABLA_USUARIO"))
 
 usuario = [
     {

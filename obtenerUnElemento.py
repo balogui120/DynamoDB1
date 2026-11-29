@@ -1,17 +1,16 @@
-from conectarse import conectarseDynamoDBCliente
+from conectarse import conectarseDynamoDBResource
 import os 
 
-dynamodb = conectarseDynamoDBCliente()
+dynamodb = conectarseDynamoDBResource()
 
 tabla = dynamodb.Table(os.getenv("TABLA"))
 
 respuesta = tabla.get_item(
         Key={
-            'autor': 'García Márquez',
-            'anyo_publicacion': "1967"
+            'id_usuario': 'U002'
         },
-        ProjectionExpression="titulo, autor"
+        ProjectionExpression="nombre, email"
 )
 
-libro = respuesta['Item']
-print(libro)
+user = respuesta['Item']
+print(user)

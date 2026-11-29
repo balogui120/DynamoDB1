@@ -4,14 +4,12 @@ from conectarse import conectarseDynamoDBCliente
 dynamodb = conectarseDynamoDBCliente()
 
 tabla = dynamodb.create_table(
-    TableName='ejemplo_tabla_libros',
+    TableName='Usuario',
     AttributeDefinitions=[
-        {'AttributeName': 'autor', 'AttributeType': 'S'},   # Partition Key
-        {'AttributeName': 'anyo_publicacion', 'AttributeType': 'S'}     # Sort Key
+        {'AttributeName': 'id_usuario', 'AttributeType': 'S'},   # Partition Key
     ],
     KeySchema=[
-        {'AttributeName': 'autor', 'KeyType': 'HASH'},  # Partition Key
-        {'AttributeName': 'anyo_publicacion', 'KeyType': 'RANGE'}   # Sort Key
+        {'AttributeName': 'id_usuario', 'KeyType': 'HASH'},  # Partition Key
     ],
     ProvisionedThroughput={
         'ReadCapacityUnits': 5, #Numero de lecturas por segundo
