@@ -1,0 +1,12 @@
+# Entornos virtuales Python
+venv/
+.venv/
+boto3-venv/
+__pycache__/
+*.pyc
+
+# Credenciales
+.env
+.env.*
+!.env.plantilla# Archivos de configuración y credenciales
+
