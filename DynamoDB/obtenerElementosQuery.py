@@ -1,4 +1,4 @@
-from conectarse import conectarseDynamoDBResource
+from DynamoDB.conectarse import conectarseDynamoDBResource
 import os 
 from boto3.dynamodb.conditions import Key
 

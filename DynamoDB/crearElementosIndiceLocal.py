@@ -1,5 +1,5 @@
-from conectarse import conectarseDynamoDBResource
-from mostrarElementos import mostrarElementosTabla
+from DynamoDB.conectarse import conectarseDynamoDBResource
+from DynamoDB.mostrarElementos import mostrarElementosTabla
 import os
 
 

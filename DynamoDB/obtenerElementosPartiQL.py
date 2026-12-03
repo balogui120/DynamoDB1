@@ -1,4 +1,4 @@
-from conectarse import conectarseDynamoDBCliente 
+from DynamoDB.conectarse import conectarseDynamoDBCliente 
 
 dynamodb = conectarseDynamoDBCliente()
 

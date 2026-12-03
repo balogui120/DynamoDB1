@@ -1,10 +1,10 @@
-from conectarse import conectarseDynamoDBCliente 
+from DynamoDB.conectarse import conectarseDynamoDBCliente 
 
 
 dynamodb = conectarseDynamoDBCliente()
 
 tabla = dynamodb.create_table(
-    TableName='Usuario',
+    TableName='usuario',
     AttributeDefinitions=[
         {'AttributeName': 'id_usuario', 'AttributeType': 'S'},   # Partition Key
     ],
