@@ -21,6 +21,6 @@ waiter.wait(DBInstanceIdentifier="stop-bullying-db")
  
 
 info = rds.describe_db_instances(DBInstanceIdentifier="stop-bullying-db") 
-endpoint = info['DBInstances'][0]['stop-bullying-data.czuoyk6ketea.us-east-1.rds.amazonaws.com']['Address'] #IMPORTANTE, necesitamos el endpoint para conectarnos a la base de datos
+endpoint = info['DBInstances'][0]['Endpoint']['Address'] #IMPORTANTE, necesitamos el endpoint para conectarnos a la base de datos
 
 print(endpoint)

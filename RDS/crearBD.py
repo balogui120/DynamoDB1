@@ -1,16 +1,16 @@
 import mysql.connector
-from dotenv import load_dotenv, find_dotenv
+from dotenv import load_dotenv
 import os
 
-load_dotenv(find_dotenv())
+load_dotenv()
 
-def create_bd(endpoint):
+def create_bd():
 
     # Configura la conexión a MySQL
     config = {
         "user": os.getenv("DB_USER"),
         "password": os.getenv("DB_PASSWORD"),
-        "host": endpoint
+        "host": os.getenv("RDS_ENDPOINT"),
     }
 
     DB_NAME = os.getenv("DB_NAME")
@@ -57,6 +57,3 @@ def create_bd(endpoint):
     cursor.close()
     cnx.close()
 
-# Ejecuta la función pasándole el endpoint guardado en el .env
-if __name__ == "__main__":
-    create_bd(os.getenv("INSTANCE_ID"))

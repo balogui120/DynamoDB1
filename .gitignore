@@ -8,5 +8,7 @@ __pycache__/
 # Credenciales
 .env
 .env.*
-!.env.plantilla# Archivos de configuración y credenciales
+!.env.plantilla
 
+# Resultados generados
+resultado.json

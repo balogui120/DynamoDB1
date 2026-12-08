@@ -1,6 +1,16 @@
-from conectarse import conectarseBD
+import mysql.connector
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
-cnx = conectarseBD()
+config = {
+    "database": os.getenv("DB_NAME"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "host": os.getenv("RDS_ENDPOINT")
+}
+
+cnx = mysql.connector.connect(**config)
 cursor = cnx.cursor()
 
 cursor.execute("SHOW TABLES;")
