@@ -1,33 +1,47 @@
 from DynamoDB.conectarse import conectarseDynamoDBCliente
+import os
 
-dynamodb = conectarseDynamoDBCliente()
 
-tabla = dynamodb.create_table(
-    TableName='perfil_nutricional',
-    AttributeDefinitions=[
-        {'AttributeName': 'id_perfil', 'AttributeType': 'S'},   # Partition Key
-        {'AttributeName': 'calorias_diarias', 'AttributeType': 'N'}, # Sort Key tabla principal
-    ],
-    KeySchema=[
-        {'AttributeName': 'id_perfil', 'KeyType': 'HASH'}, # Partition Key
-        {'AttributeName': 'calorias_diarias', 'KeyType': 'RANGE'} # Sort Key tabla principal
-    ],
-    LocalSecondaryIndexes=[
-        {
-            'IndexName': 'CaloriasDiariasIndex', # Sort Key LSI
-            'KeySchema': [
-                {'AttributeName': 'id_perfil', 'KeyType': 'HASH'},
-                {'AttributeName': 'calorias_diarias', 'KeyType': 'RANGE'}
-            ],
-            'Projection': {
-                'ProjectionType': 'ALL' # Puede ser ALL, KEYS_ONLY o INCLUDE
+def crear_tabla_institutos():
+    dynamodb = conectarseDynamoDBCliente()
+    nombre_tabla = os.getenv("TABLA_INSTITUTOS")
+
+    tabla = dynamodb.create_table(
+        TableName=nombre_tabla,
+        AttributeDefinitions=[
+            {'AttributeName': 'provincia', 'AttributeType': 'S'},      # Partition Key
+            {'AttributeName': 'id_instituto', 'AttributeType': 'S'},   # Sort Key tabla principal
+            {'AttributeName': 'localidad', 'AttributeType': 'S'},      # Sort Key LSI
+        ],
+        KeySchema=[
+            {'AttributeName': 'provincia', 'KeyType': 'HASH'},      # Partition Key
+            {'AttributeName': 'id_instituto', 'KeyType': 'RANGE'}   # Sort Key tabla principal
+        ],
+        LocalSecondaryIndexes=[
+            {
+                'IndexName': 'LocalidadIndex',  # Sort Key LSI
+                'KeySchema': [
+                    {'AttributeName': 'provincia', 'KeyType': 'HASH'},
+                    {'AttributeName': 'localidad', 'KeyType': 'RANGE'}
+                ],
+                'Projection': {
+                    'ProjectionType': 'ALL'
+                }
             }
+        ],
+        ProvisionedThroughput={
+            'ReadCapacityUnits': 5,
+            'WriteCapacityUnits': 5
         }
-    ],
-    ProvisionedThroughput={
-        'ReadCapacityUnits': 5, #Numero de lecturas por segundo
-        'WriteCapacityUnits': 5 #Numero de escrituras por segundo
-    }
-)
+    )
 
-print(dynamodb.list_tables())
+    waiter = dynamodb.get_waiter('table_exists')
+    waiter.wait(TableName=nombre_tabla)
+
+    print(f"Tabla '{nombre_tabla}' creada correctamente.")
+    print(dynamodb.list_tables())
+    return tabla
+
+
+if __name__ == "__main__":
+    crear_tabla_institutos()

@@ -1,26 +1,29 @@
-import boto3
 import os
+from dotenv import load_dotenv
 from conectarse import ConnectRDS
 
+load_dotenv()
+
 rds = ConnectRDS()
+instance_id = os.getenv("INSTANCE_ID")
 
+print(f"Creando instancia RDS '{instance_id}'...")
 rds.create_db_instance(
-           DBInstanceIdentifier="stop-bullying-data", #Nombre de la instancia del RDS
-           AllocatedStorage= 20, #El tamaño del RDS
-           DBInstanceClass="db.t4g.micro", #Tipo de clase de la base de datos
-           Engine="mariadb", # motor de base de datos
-           DBName=os.getenv("DB_NAME"), #Nombre de la base de datos
-           MasterUsername=os.getenv("DB_USER"), #usuario de la base de datos
-           MasterUserPassword=os.getenv("DB_PASSWORD"), #password del usuario admin
-           PubliclyAccessible=True #Publicar el RDS
- )
+    DBInstanceIdentifier=instance_id,
+    AllocatedStorage=20,
+    DBInstanceClass="db.t4g.micro",
+    Engine="mariadb",
+    DBName=os.getenv("DB_NAME"),
+    MasterUsername=os.getenv("DB_USER"),
+    MasterUserPassword=os.getenv("DB_PASSWORD"),
+    PubliclyAccessible=True
+)
 
+print("Esperando a que la instancia esté disponible (tarda unos minutos)...")
+waiter = rds.get_waiter('db_instance_available')
+waiter.wait(DBInstanceIdentifier=instance_id)
 
-waiter = rds.get_waiter('db_instance_available') #Usaremos el waiter para continuar con el código cuando esté disponible el RDS
-waiter.wait(DBInstanceIdentifier="stop-bullying-db")
- 
+info = rds.describe_db_instances(DBInstanceIdentifier=instance_id)
+endpoint = info['DBInstances'][0]['Endpoint']['Address']
 
-info = rds.describe_db_instances(DBInstanceIdentifier="stop-bullying-db") 
-endpoint = info['DBInstances'][0]['Endpoint']['Address'] #IMPORTANTE, necesitamos el endpoint para conectarnos a la base de datos
-
-print(endpoint)
+print(f"Instancia disponible. Agrega esto a tu .env:\nRDS_ENDPOINT=\"{endpoint}\"")

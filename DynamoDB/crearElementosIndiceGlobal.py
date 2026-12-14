@@ -3,57 +3,44 @@ from DynamoDB.mostrarElementos import mostrarElementosTabla
 import os
 
 
-dynamodb = conectarseDynamoDBResource()
+def crear_elementos_categorias():
+    dynamodb = conectarseDynamoDBResource()
+    tabla = dynamodb.Table(os.getenv("TABLA_CATEGORIAS"))
 
-tabla = dynamodb.Table(os.getenv("TABLA_ALIMENTO"))
+    categorias = [
+        {
+            'id_categoria': '1',
+            'nombre_categoria': 'Acoso Verbal',
+            'descripcion': 'Insultos, burlas, motes ofensivos o amenazas verbales.'
+        },
+        {
+            'id_categoria': '2',
+            'nombre_categoria': 'Ciberacoso',
+            'descripcion': 'Conductas de hostigamiento realizadas mediante medios digitales.'
+        },
+        {
+            'id_categoria': '3',
+            'nombre_categoria': 'Exclusión Social',
+            'descripcion': 'Aislamiento intencionado o rechazo repetido dentro del grupo.'
+        },
+        {
+            'id_categoria': '4',
+            'nombre_categoria': 'Acoso Físico',
+            'descripcion': 'Empujones, golpes o daños intencionados a pertenencias.'
+        },
+        {
+            'id_categoria': '5',
+            'nombre_categoria': 'Intimidación',
+            'descripcion': 'Amenazas, coacciones o comportamientos destinados a generar miedo.'
+        },
+    ]
 
-alimento = [
-    {
-        'id_alimento': 'A001',
-        'nombre_alimento': 'Pechuga de pollo',
-        'categoria': 'Proteína',
-        'calorias': 165,
-        'proteinas': 31
-    },
-    {
-        'id_alimento': 'A002',
-        'nombre_alimento': 'Avena',
-        'categoria': 'Cereal',
-        'calorias': 389,
-        'proteinas': 17
-    },
-    {
-        'id_alimento': 'A003',
-        'nombre_alimento': 'Aguacate',
-        'categoria': 'Grasa saludable',
-        'calorias': 160,
-        'proteinas': 2
-    },
-    {
-        'id_alimento': 'A004',
-        'nombre_alimento': 'Salmón',
-        'categoria': 'Pescado',
-        'calorias': 208,
-        'proteinas': 20
-    },
-    {
-        'id_alimento': 'A005',
-        'nombre_alimento': 'Brócoli',
-        'categoria': 'Verdura',
-        'calorias': 34,
-        'proteinas': 3
-    }
-]
+    for categoria in categorias:
+        tabla.put_item(Item=categoria)
 
-for alimentos in alimento:
-    tabla.put_item(
-        Item={
-            'id_alimento': alimentos['id_alimento'],
-            'nombre_alimento': alimentos['nombre_alimento'],
-            'categoria': alimentos['categoria'],
-            'calorias': alimentos['calorias'],
-            'proteinas': alimentos['proteinas']
-        }
-    )
+    print(f"Insertados {len(categorias)} registros en '{tabla.name}'.")
+    mostrarElementosTabla(tabla)
 
-mostrarElementosTabla(tabla)
+
+if __name__ == "__main__":
+    crear_elementos_categorias()

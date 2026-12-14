@@ -2,35 +2,40 @@ from DynamoDB.conectarse import conectarseDynamoDBResource
 from DynamoDB.mostrarElementos import mostrarElementosTabla
 import os
 
-dynamodb = conectarseDynamoDBResource()
 
-tabla = dynamodb.Table(os.getenv("TABLA_USUARIO"))
+def crear_elementos_roles():
+    dynamodb = conectarseDynamoDBResource()
+    tabla = dynamodb.Table(os.getenv("TABLA_ROLES"))
 
-usuario = [
-    {
-        'id_usuario': 'U001',
-        'nombre': 'Lucía Martínez',
-        'email': 'lucia.martinez@ejemplo.com',
-    },
-    {
-        'id_usuario': 'U002',
-        'nombre': 'Carlos Gómez',
-        'email': 'carlos.gomez@ejemplo.com',
-    },
-    {
-        'id_usuario': 'U003',
-        'nombre': 'Elena Ruiz',
-        'email': 'elena.ruiz@ejemplo.com',
-    },
-]
+    roles = [
+        {
+            'id_rol': '1',
+            'nombre_rol': 'Administrador',
+            'descripcion': 'Gestión completa del sistema y configuración.'
+        },
+        {
+            'id_rol': '2',
+            'nombre_rol': 'Orientador',
+            'descripcion': 'Seguimiento de comunicaciones y acciones de convivencia.'
+        },
+        {
+            'id_rol': '3',
+            'nombre_rol': 'Profesor',
+            'descripcion': 'Docente y colaborador en la prevención del acoso.'
+        },
+        {
+            'id_rol': '4',
+            'nombre_rol': 'Alumno',
+            'descripcion': 'Estudiante participante en las encuestas.'
+        },
+    ]
 
-for user in usuario:
-    tabla.put_item(
-        Item={
-            'id_usuario': user['id_usuario'],
-            'nombre': user['nombre'],
-            'email': user['email'],
-        }
-    )
-    
-mostrarElementosTabla(tabla)
+    for rol in roles:
+        tabla.put_item(Item=rol)
+
+    print(f"Insertados {len(roles)} registros en '{tabla.name}'.")
+    mostrarElementosTabla(tabla)
+
+
+if __name__ == "__main__":
+    crear_elementos_roles()

@@ -3,47 +3,59 @@ from DynamoDB.mostrarElementos import mostrarElementosTabla
 import os
 
 
-dynamodb = conectarseDynamoDBResource()
+def crear_elementos_institutos():
+    dynamodb = conectarseDynamoDBResource()
+    tabla = dynamodb.Table(os.getenv("TABLA_INSTITUTOS"))
 
-tabla = dynamodb.Table(os.getenv("TABLA_PERFIL"))
+    institutos = [
+        {
+            'id_instituto': '1',
+            'nombre': 'IES Sierra de la Vega',
+            'localidad': 'Sevilla',
+            'provincia': 'Sevilla',
+            'email_contacto': 'sierravega@educacion.es',
+            'fecha_registro': '2024-01-15'
+        },
+        {
+            'id_instituto': '2',
+            'nombre': 'IES Almenara',
+            'localidad': 'Dos Hermanas',
+            'provincia': 'Sevilla',
+            'email_contacto': 'almenara@educacion.es',
+            'fecha_registro': '2024-02-20'
+        },
+        {
+            'id_instituto': '3',
+            'nombre': 'IES Mar Mediterráneo',
+            'localidad': 'Málaga',
+            'provincia': 'Málaga',
+            'email_contacto': 'mediterraneo@educacion.es',
+            'fecha_registro': '2024-03-05'
+        },
+        {
+            'id_instituto': '4',
+            'nombre': 'IES Guadalquivir',
+            'localidad': 'Córdoba',
+            'provincia': 'Córdoba',
+            'email_contacto': 'guadalquivir@educacion.es',
+            'fecha_registro': '2024-04-10'
+        },
+        {
+            'id_instituto': '5',
+            'nombre': 'IES Los Olivos',
+            'localidad': 'Granada',
+            'provincia': 'Granada',
+            'email_contacto': 'losolivos@educacion.es',
+            'fecha_registro': '2024-05-02'
+        },
+    ]
 
-perfiles = [
-    {
-        'id_perfil': 'P001',
-        'id_usuario': 'U001',
-        'objetivo': 'Perder peso',
-        'calorias_diarias': 1800,
-        'alergias': ['Gluten'],
-        'nivel_actividad': 'Moderado'
-    },
-    {
-        'id_perfil': 'P002',
-        'id_usuario': 'U002',
-        'objetivo': 'Ganar masa muscular',
-        'calorias_diarias': 2600,
-        'alergias': ['Ninguna'],
-        'nivel_actividad': 'Alto'
-    },
-    {
-        'id_perfil': 'P003',
-        'id_usuario': 'U003',
-        'objetivo': 'Mantener peso',
-        'calorias_diarias': 2000,
-        'alergias': ['Lactosa', 'Frutos secos'],
-        'nivel_actividad': 'Ligero'
-    }
-]
+    for instituto in institutos:
+        tabla.put_item(Item=instituto)
 
-for perfil in perfiles:
-    tabla.put_item(
-        Item={
-            'id_perfil': perfil['id_perfil'],
-            'id_usuario': perfil['id_usuario'],
-            'objetivo': perfil['objetivo'],
-            'calorias_diarias': perfil['calorias_diarias'],
-            'alergias': perfil['alergias'],
-            'nivel_actividad': perfil['nivel_actividad']
-        }
-    )
+    print(f"Insertados {len(institutos)} registros en '{tabla.name}'.")
+    mostrarElementosTabla(tabla)
 
-mostrarElementosTabla(tabla)
+
+if __name__ == "__main__":
+    crear_elementos_institutos()

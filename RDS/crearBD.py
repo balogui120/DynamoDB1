@@ -1,21 +1,12 @@
-import mysql.connector
+from conectarse import conectarseBD
 from dotenv import load_dotenv
 import os
 
 load_dotenv()
 
 def create_bd():
-
-    # Configura la conexión a MySQL
-    config = {
-        "user": os.getenv("DB_USER"),
-        "password": os.getenv("DB_PASSWORD"),
-        "host": os.getenv("RDS_ENDPOINT"),
-    }
-
     DB_NAME = os.getenv("DB_NAME")
 
-    # Definición de las tablas
     TABLES = {}
     TABLES['institutos'] = (
         "CREATE TABLE IF NOT EXISTS INSTITUTOS ("
@@ -41,19 +32,22 @@ def create_bd():
         " descripcion TEXT)"
     )
 
-    # Conexión y creación
-    cnx = mysql.connector.connect(**config)
+    cnx = conectarseBD()
     cursor = cnx.cursor()
 
-    cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
-    cursor.execute(f"USE {DB_NAME}")
+    try:
+        cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
+        cursor.execute(f"USE {DB_NAME}")
 
-    for name, ddl in TABLES.items():
-        print(f"Creando tabla {name}...")
-        cursor.execute(ddl)
+        for name, ddl in TABLES.items():
+            print(f"Creando tabla {name}...")
+            cursor.execute(ddl)
 
-    print("Base de datos y tablas creadas correctamente.")
+        cnx.commit()
+        print("Base de datos y tablas creadas correctamente.")
+    finally:
+        cursor.close()
+        cnx.close()
 
-    cursor.close()
-    cnx.close()
-
+if __name__ == "__main__":
+    create_bd()

@@ -1,0 +1,22 @@
+[
+    {
+        "id_rol": 1,
+        "nombre_rol": "Administrador",
+        "descripcion": "Gestión completa del sistema y configuración."
+    },
+    {
+        "id_rol": 2,
+        "nombre_rol": "Orientador",
+        "descripcion": "Seguimiento de comunicaciones y acciones de convivencia."
+    },
+    {
+        "id_rol": 3,
+        "nombre_rol": "Profesor",
+        "descripcion": "Docente y colaborador en la prevención del acoso."
+    },
+    {
+        "id_rol": 4,
+        "nombre_rol": "Alumno",
+        "descripcion": "Estudiante participante en las encuestas."
+    }
+]
