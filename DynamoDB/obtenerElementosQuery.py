@@ -4,10 +4,10 @@ from boto3.dynamodb.conditions import Key
 
 dynamodb = conectarseDynamoDBResource()
 
-tabla = dynamodb.Table(os.getenv("TABLA_PERFIL"))
+tabla = dynamodb.Table(os.getenv("TABLA_ROLES"))
 respuesta = tabla.query(
-    KeyConditionExpression=Key('id_perfil').eq('P001'),
-    IndexName='CaloriasDiariasIndex',              # Nombre del LSI
+    KeyConditionExpression=Key('id_rol').eq('R001'),
+    IndexName='NombreRolIndex',              # Nombre del LSI
     ScanIndexForward=True                 # True = ascendente, False = descendente
 )
 

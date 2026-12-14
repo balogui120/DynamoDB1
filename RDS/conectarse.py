@@ -26,6 +26,6 @@ def conectarseBD():
     return mysql.connector.connect(
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        host=obtener_endpoint(),
+        host=os.getenv("RDS_ENDPOINT"),
         database=os.getenv("DB_NAME")
     )

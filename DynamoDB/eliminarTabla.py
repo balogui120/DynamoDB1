@@ -2,7 +2,7 @@ from conectarse import conectarseDynamoDBCliente
 
 dynamodb = conectarseDynamoDBCliente()
 
-tabla = "perfil_nutricional"
+tabla = ""
 
 dynamodb.delete_table(TableName=tabla)
 
