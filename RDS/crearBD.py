@@ -1,8 +1,16 @@
-from conectarse import conectarseBD
-from dotenv import load_dotenv
 import os
+import sys
+
+from dotenv import load_dotenv
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:
+    from RDS.conectarse import conectarseBD
+except ModuleNotFoundError:
+    from conectarse import conectarseBD
 
 load_dotenv()
+
 
 def create_bd():
     DB_NAME = os.getenv("DB_NAME")
@@ -32,12 +40,12 @@ def create_bd():
         " descripcion TEXT)"
     )
 
-    cnx = conectarseBD()
+    cnx = conectarseBD(database="")
     cursor = cnx.cursor()
 
     try:
-        cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
-        cursor.execute(f"USE {DB_NAME}")
+        cursor.execute(f"CREATE DATABASE IF NOT EXISTS `{DB_NAME}`")
+        cursor.execute(f"USE `{DB_NAME}`")
 
         for name, ddl in TABLES.items():
             print(f"Creando tabla {name}...")
@@ -48,6 +56,7 @@ def create_bd():
     finally:
         cursor.close()
         cnx.close()
+
 
 if __name__ == "__main__":
     create_bd()

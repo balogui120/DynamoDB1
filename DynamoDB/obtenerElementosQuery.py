@@ -1,26 +1,44 @@
 from DynamoDB.conectarse import conectarseDynamoDBResource
-import os 
+import os
 from boto3.dynamodb.conditions import Key
 
-dynamodb = conectarseDynamoDBResource()
 
-tabla = dynamodb.Table(os.getenv("TABLA_PERFIL"))
-respuesta = tabla.query(
-    KeyConditionExpression=Key('id_perfil').eq('P001'),
-    IndexName='CaloriasDiariasIndex',              # Nombre del LSI
-    ScanIndexForward=True                 # True = ascendente, False = descendente
-)
+def obtener_elementos_query():
+    dynamodb = conectarseDynamoDBResource()
 
-perfiles = respuesta['Items']
-for perfil in perfiles:
-    print(perfil)
+    tabla_roles = dynamodb.Table(os.getenv("TABLA_ROLES"))
+    respuesta = tabla_roles.query(
+        KeyConditionExpression=Key('id_rol').eq('1')
+    )
+    print("Roles (query por id_rol):")
+    for item in respuesta.get('Items', []):
+        print(item)
 
-tabla_alimento = dynamodb.Table(os.getenv("TABLA_ALIMENTO"))    
-respuesta = tabla_alimento.query(
-    IndexName='NombreAlimentoIndex',        # Nombre del GSI
-    KeyConditionExpression=Key('nombre_alimento').eq('Avena')
-)
+    tabla_institutos = dynamodb.Table(os.getenv("TABLA_INSTITUTOS"))
+    respuesta = tabla_institutos.query(
+        KeyConditionExpression=Key('provincia').eq('Sevilla')
+    )
+    print("Institutos (query por provincia):")
+    for item in respuesta.get('Items', []):
+        print(item)
 
-alimentos = respuesta['Items']
-for alimento in alimentos:
-    print(alimento)
+    respuesta = tabla_institutos.query(
+        IndexName='LocalidadIndex',
+        KeyConditionExpression=Key('provincia').eq('Sevilla') & Key('localidad').eq('Dos Hermanas')
+    )
+    print("Institutos (LSI LocalidadIndex, Sevilla/Dos Hermanas):")
+    for item in respuesta.get('Items', []):
+        print(item)
+
+    tabla_categorias = dynamodb.Table(os.getenv("TABLA_CATEGORIAS"))
+    respuesta = tabla_categorias.query(
+        IndexName='NombreCategoriaIndex',
+        KeyConditionExpression=Key('nombre_categoria').eq('Ciberacoso')
+    )
+    print("Categorias (GSI NombreCategoriaIndex):")
+    for item in respuesta.get('Items', []):
+        print(item)
+
+
+if __name__ == "__main__":
+    obtener_elementos_query()
